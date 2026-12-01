@@ -26,7 +26,7 @@
 #print.compact .compact-table td:last-child{color:var(--status-colour)}
 #print.compact .compact-table .result-text{font-size:7.5pt;font-weight:bold;color:var(--status-colour)}
 #print.compact .compact-table .short-field{display:block;margin:0 0 .4mm}
-#print.compact .compact-table .short-field:last-child{margin:0}
+#print.compact .compact-table .short-field:last-child{margin:0}#print.compact .compact-table .inline-field{display:inline}#print.compact .compact-table .field-separator{color:#52677c}#print.compact .compact-table .result-text{display:inline}
 #print.compact .compact-key{font-size:8pt;display:flex;gap:3mm;flex-wrap:wrap;margin-top:1.2mm}
 #print.compact .compact-key span{color:var(--status-colour);font-weight:bold}
 #print.compact .compact-card{border:1px solid #bdcad6;padding:2mm 2.5mm;margin-bottom:2mm;break-inside:avoid;overflow-wrap:anywhere}
@@ -114,10 +114,10 @@ function compactModel(q){
 }
 function compactTable(qs){
  let previous=-1;
- return '<table class="compact-table"><colgroup><col style="width:24%"><col style="width:36%"><col style="width:28%"><col style="width:12%"></colgroup><thead><tr><th>Question</th><th>Student / working</th><th>Model answer</th><th>Mark</th></tr></thead><tbody>'+qs.map(q=>{
+ return '<table class="compact-table"><colgroup><col style="width:23%"><col style="width:38%"><col style="width:27%"><col style="width:12%"></colgroup><thead><tr><th>Question</th><th>Student / working</th><th>Model answer</th><th>Mark</th></tr></thead><tbody>'+qs.map(q=>{
  let m=score(q),s=m===q.max?"correct":m>0?"partial":"incorrect",label=s==="correct"?"✓":s==="partial"?"◐":"✗",title=previous!==q.topic?'<span class="short-field"><strong>'+esc(topics[q.topic])+'</strong></span>':"";previous=q.topic;
- let a=state.answers[q.id]||{},value=q.fields.map(f=>'<span class="short-field"><strong>'+esc(compactLabel(q,f))+':</strong> '+esc(a[f.key]||"—")+'</span>').join("");
- return '<tr class="status-'+s+'"><td>'+title+'<strong>'+q.id+'</strong> '+esc(compactPrompt(q))+'</td><td>'+value+'</td><td>'+esc(compactModel(q))+'</td><td>'+m+'/'+q.max+'<br><span class="result-text">'+label+'</span></td></tr>';
+ let a=state.answers[q.id]||{},value=q.fields.map(f=>'<span class="inline-field"><strong>'+esc(compactLabel(q,f))+':</strong> '+esc(a[f.key]||"—")+'</span>').join('<span class="field-separator"> · </span>');
+ return '<tr class="status-'+s+'"><td>'+title+'<strong>'+q.id+'</strong> '+esc(compactPrompt(q))+'</td><td>'+value+'</td><td>'+esc(compactModel(q))+'</td><td>'+m+'/'+q.max+' <span class="result-text">'+label+'</span></td></tr>';
  }).join("")+'</tbody></table>';
 }
 function compactImprovement(){
