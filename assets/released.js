@@ -6,7 +6,7 @@ window.EXAM_CATALOG=[
     "unit": "Unit 3",
     "marks": 50,
     "parts": 27,
-    "minutes": "45–60 minutes including improvements",
+    "minutes": "Teacher-set time · feedback can be completed later",
     "path": "assessments/501edf9cea76b8b80a7e7d32/"
   }
 ];
