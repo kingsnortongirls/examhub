@@ -4,8 +4,8 @@ window.EXAM_CATALOG=[
     "year": 8,
     "title": "Binary and Instruction Set Design",
     "unit": "Unit 3",
-    "marks": 50,
-    "parts": 27,
+    "marks": 35,
+    "parts": 18,
     "minutes": "Teacher-set time · feedback can be completed later",
     "path": "assessments/501edf9cea76b8b80a7e7d32/"
   }
